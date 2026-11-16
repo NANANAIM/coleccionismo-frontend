@@ -1,0 +1,81 @@
+# coleccionismo-frontend
+
+App de Vitivo para iOS, Android y web, con un solo código. Lee también `../CLAUDE.md` para el contexto general y `../docs/` para producto, juego y estándares.
+
+## Stack
+
+- Expo (React Native) con Expo Router, TypeScript estricto.
+- Datos del servidor: TanStack Query. Estado local: Zustand.
+- Estilos: NativeWind con los tokens de `docs/DISENO.md`.
+- Animación y juego: Reanimated, Skia, Expo Haptics y audio de Expo.
+- Cámara: Expo Camera (códigos de barras) y OCR en el dispositivo para el número de las barajitas.
+- Imágenes: Expo Image y compresión en el dispositivo antes de subir.
+- Sesión: cliente de Better Auth para Expo, con el token en Expo Secure Store.
+- Idiomas: español e inglés desde el inicio.
+- Red: cliente tipado generado desde el OpenAPI de `coleccionismo-backend`.
+- Pruebas: Jest y React Native Testing Library; Maestro para flujos completos.
+- Builds, envíos y actualizaciones: EAS. Errores con Sentry, analítica con PostHog.
+
+Usar la versión estable vigente del SDK de Expo al crear el proyecto y las versiones de paquetes que recomiende `npx expo install`.
+
+## Estructura de carpetas
+
+```
+src/
+  app/                    rutas de Expo Router (solo componen pantallas)
+    (auth)/ (tabs)/ admin/
+  features/
+    auth/ collections/ templates/ game/ moderation/   (trades/ circles/ social/ en la 1.1)
+      domain/             reglas puras en TypeScript (progreso, validaciones)
+      application/        casos de uso y hooks de datos
+      infrastructure/     llamadas a la API con el cliente generado
+      ui/                 componentes y pantallas de la funcionalidad
+  shared/
+    ui/                   componentes base (botón, tarjeta, campo, estado vacío)
+    i18n/                 textos en español e inglés
+    theme/                tokens de diseño
+  api/                    cliente generado desde OpenAPI (no editar a mano)
+```
+
+## Reglas
+
+- **Nunca escribir a mano los tipos de la API:** regenerarlos con el comando de generación cuando el backend cambie un contrato.
+- **Las pantallas no contienen reglas de negocio.** El cálculo de progreso y las validaciones viven en `domain`, con tests.
+- **Toda pantalla tiene cuatro estados:** cargando, vacío (con una sugerencia de acción), error (con reintento) y con datos.
+- **Accesibilidad en cada pantalla:** etiqueta y rol para lector de pantalla, objetivos táctiles de 44 puntos o más, contraste 4,5:1, y nada que dependa solo del color. Ver `../docs/ESTANDARES.md`.
+- **Ningún texto fijo en los componentes:** todo pasa por i18n, en español e inglés.
+- **La app nunca decide permisos.** Oculta lo que no corresponde, pero el backend es quien niega. No confiar en el rol guardado en el dispositivo para nada sensible.
+- **Fotos:** comprimir a 300 KB o menos en el dispositivo y subir directo al almacenamiento con la URL prefirmada que da el backend.
+- **Permisos del sistema** (cámara, fotos, notificaciones): pedirlos en el momento en que hacen falta, con un texto que explique para qué.
+- **Juego:** la app muestra experiencia y logros que le entrega el servidor; nunca los calcula ni los envía. Las celebraciones no bloquean y se pueden apagar. Respetar la preferencia del sistema de reducir movimiento. Ver `../docs/JUEGO.md`.
+- **Cuadrícula de plantillas:** debe ser fluida con 1.000 celdas; usar listas virtualizadas y actualizaciones optimistas.
+- **Web:** las vitrinas públicas deben ser indexables por buscadores y abrir sin sesión.
+- **Inicio de sesión:** el botón de Apple va junto al de Google, con la misma visibilidad. «Eliminar cuenta» siempre accesible desde ajustes.
+- **Panel `/admin`:** solo web. La app móvil no incluye pantallas de moderación.
+- Nunca añadir una dependencia sin anotar el motivo en `BITACORA.md`. Preferir módulos de Expo antes que librerías nativas de terceros.
+- Nunca guardar secretos en la app: todo lo que va en el paquete es público.
+
+## Testing
+
+- Unitarias de `domain` y de hooks con Jest.
+- Componentes con React Native Testing Library, consultando por rol y etiqueta accesible.
+- Flujos completos con Maestro: registro, crear colección, adoptar plantilla y marcar ítems.
+- Probar cada pantalla nueva en Android, iOS y web.
+
+## Comandos
+
+Por definir al crear el proyecto con `create-expo-app`. Anotarlos aquí en la fase 0: desarrollo, tests, lint, tipos, generar cliente de la API, build de desarrollo.
+
+## Comandos de Claude en este repo
+
+- `/siguiente`: siguiente tarea `[front]` de `../PLAN.md`.
+- `/pantalla <nombre>`: crea una pantalla con sus cuatro estados, accesibilidad y textos en dos idiomas.
+
+## Flujo en este repo
+
+- Las tareas de este repo están marcadas `[front]` en `../PLAN.md`.
+- Si una pantalla necesita un endpoint que no está en el registro de contratos de `../PLAN.md`, detenerse: el contrato se define primero desde la carpeta general.
+- Trabajar siempre en la rama `desarrollo`; pasar a `main` solo lo probado y con confirmación del usuario (ver `../CLAUDE.md`).
+- Registrar en `BITACORA.md` (en este repo) los problemas encontrados y sus soluciones antes de cerrar cada tarea.
+- El usuario valida la sensación de la interfaz: toda tarea de animación, celebración o cuadrícula termina con una prueba manual suya en un teléfono.
+- El plugin `playwright` no está instalado todavía; hace falta cuando haya versión web que probar (fase 2). Al llegar, instalarlo con `/plugin install playwright@anthropic-plugin-directory`, activarlo en `.claude/settings.local.json` y reiniciar la sesión. Ver `../PLUGINS.md`.
