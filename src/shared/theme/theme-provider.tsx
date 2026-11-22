@@ -5,10 +5,11 @@ import {
 } from 'expo-router';
 import { vars } from 'nativewind';
 import type { ReactNode } from 'react';
-import { useColorScheme, View } from 'react-native';
+import { View } from 'react-native';
 
 import { rgb, themeVars } from './theme-vars';
 import { palettes, type ColorScheme } from './tokens';
+import { useAppColorScheme } from './use-app-color-scheme';
 
 const schemeVars = {
   light: vars(themeVars('light')),
@@ -38,7 +39,7 @@ const navigationThemes = {
 
 /** Aplica la paleta clara u oscura según la preferencia del sistema. */
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const scheme: ColorScheme = useColorScheme() === 'dark' ? 'dark' : 'light';
+  const scheme = useAppColorScheme();
   return (
     <NavigationThemeProvider value={navigationThemes[scheme]}>
       <View style={schemeVars[scheme]} className="flex-1 bg-background">

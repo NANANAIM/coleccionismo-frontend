@@ -43,7 +43,8 @@ src/
 - **Las pantallas no contienen reglas de negocio.** El cálculo de progreso y las validaciones viven en `domain`, con tests.
 - **Toda pantalla tiene cuatro estados:** cargando, vacío (con una sugerencia de acción), error (con reintento) y con datos.
 - **Accesibilidad en cada pantalla:** etiqueta y rol para lector de pantalla, objetivos táctiles de 44 puntos o más, contraste 4,5:1, y nada que dependa solo del color. Ver `../docs/ESTANDARES.md`.
-- **Ningún texto fijo en los componentes:** todo pasa por i18n, en español e inglés.
+- **Ningún texto fijo en los componentes:** todo pasa por i18n, en español e inglés. Los textos están en `src/shared/i18n/locales/es.ts` y `en.ts`; las claves tienen tipos (`t('home.title')` falla al compilar si no existe) y `en.ts` debe tener todas las de `es.ts`. Español es el idioma por defecto.
+- **Web con renderizado en servidor:** lo que depende del dispositivo (idioma, tema oscuro, tamaño de pantalla) no se conoce en el servidor. El primer render en web usa un valor fijo y el real se aplica al montar (ver `useDeviceLanguage` y `useAppColorScheme`); si no, React da error de hidratación.
 - **La app nunca decide permisos.** Oculta lo que no corresponde, pero el backend es quien niega. No confiar en el rol guardado en el dispositivo para nada sensible.
 - **Fotos:** comprimir a 300 KB o menos en el dispositivo y subir directo al almacenamiento con la URL prefirmada que da el backend.
 - **Permisos del sistema** (cámara, fotos, notificaciones): pedirlos en el momento en que hacen falta, con un texto que explique para qué.
