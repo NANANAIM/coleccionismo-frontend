@@ -64,7 +64,19 @@ src/
 
 ## Comandos
 
-Por definir al crear el proyecto con `create-expo-app`. Anotarlos aquí en la fase 0: desarrollo, tests, lint, tipos, generar cliente de la API, build de desarrollo.
+Expo SDK 58 (React Native 0.88, React 19.3, TypeScript 6.0). Node 26 (`.nvmrc`). Instalar paquetes con `npx expo install <paquete>`; `.npmrc` tiene `save-exact=true` para que queden fijados.
+
+| Comando | Qué hace |
+|---|---|
+| `npm start` | Servidor de desarrollo de Expo (`npm run android`, `npm run ios`, `npm run web` abren cada plataforma) |
+| `npm run typecheck` | Tipos con `tsc --noEmit` |
+| `npm run lint` / `npm run lint:fix` | ESLint (base de Expo + `typescript-eslint` estricto con tipos) |
+| `npm run format` / `npm run format:check` | Prettier (los `.md` quedan fuera) |
+| `npx expo-doctor` | Revisa dependencias y configuración de Expo |
+
+Pendientes de la fase 0: tests, generar cliente de la API y build de desarrollo.
+
+La documentación de Expo cambia en cada SDK: consultar la versión fijada (`https://docs.expo.dev/versions/v58.0.0/`) y no `latest`.
 
 ## Comandos de Claude en este repo
 

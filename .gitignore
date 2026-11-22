@@ -1,18 +1,46 @@
+# Dependencias
 node_modules/
+
+# Expo
 .expo/
 dist/
 web-build/
-android/
-ios/
+expo-env.d.ts
+
+# Carpetas nativas generadas (Continuous Native Generation)
+/ios
+/android
+.kotlin/
+*.orig.*
+
+# Metro
+.metro-health-check*
+
+# Pruebas
 coverage/
-.env
-.env.*
-!.env.example
-*.log
-.DS_Store
+
+# Firmas y certificados
 *.jks
 *.p8
 *.p12
 *.key
+*.pem
 *.mobileprovision
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Registros
+*.log
+npm-debug.*
+
+# TypeScript
+*.tsbuildinfo
+
+# Sistema
+.DS_Store
+
+# Claude Code
 .claude/settings.local.json
