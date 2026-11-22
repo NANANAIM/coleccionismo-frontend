@@ -12,16 +12,18 @@ function px(scale: Record<string, number>): Record<string, string> {
  * Tailwind (no las extienden): solo existen las clases de docs/DISENO.md. Los
  * colores leen las variables CSS que pone ThemeProvider según el esquema.
  */
+const colors: Record<string, string> = {
+  transparent: 'transparent',
+  ...Object.fromEntries(
+    colorNames.map((name) => [
+      name,
+      `rgb(var(${colorVar(name)}) / <alpha-value>)`,
+    ]),
+  ),
+};
+
 export const tailwindTheme = {
-  colors: {
-    transparent: 'transparent',
-    ...Object.fromEntries(
-      colorNames.map((name) => [
-        name,
-        `rgb(var(${colorVar(name)}) / <alpha-value>)`,
-      ]),
-    ),
-  },
+  colors,
   spacing: px(spacing),
   borderRadius: px(radius),
   fontSize: px(fontSize),

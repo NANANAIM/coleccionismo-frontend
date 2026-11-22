@@ -38,13 +38,18 @@ void i18next.use(initReactI18next).init({
   initAsync: false,
 });
 
+/** Aplica el idioma elegido por la persona o, si no eligió, el del dispositivo. */
+export function applyCurrentLanguage(): Promise<unknown> {
+  return i18next.changeLanguage(currentLanguage());
+}
+
 useLanguageStore.subscribe(() => {
-  void i18next.changeLanguage(currentLanguage());
+  void applyCurrentLanguage();
 });
 
 /** Aplica el idioma elegido o el del dispositivo después de montar (necesario en web). */
 export function useDeviceLanguage(): void {
   useEffect(() => {
-    void i18next.changeLanguage(currentLanguage());
+    void applyCurrentLanguage();
   }, []);
 }
