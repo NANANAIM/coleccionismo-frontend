@@ -26,6 +26,7 @@ Tipos: `bug`, `entorno`, `librería`, `decisión`, `dependencia`, `solución tem
 - **Problema:** con React Native Testing Library 14, `render` y `act` son asíncronos; sin `await`, el test dice «`render` function has not been called» y avisa de `act()` solapados
 - **Problema:** TypeScript 6 ya no carga solo los tipos de `@types/*` (`types` vale `[]` por defecto), así que `describe` y `expect` no existían para `tsc` ni para ESLint con tipos. Se añadió `"types": ["jest"]` a `tsconfig.json`
 - **Decisión:** los tests de las rutas van en `src/__tests__/app/`, porque todo archivo dentro de `src/app/` es una ruta de Expo Router
+- **CI en GitHub:** ejecución 45077226779 del push a `desarrollo`, en verde: `quality` en 1 min 14 s (27 tests) y `secrets` en 7 s («8 commits scanned», «no leaks found»)
 - **Pendiente:** gitleaks no está instalado en este equipo; la revisión de secretos se comprobó solo en el CI. `useAppColorScheme` y `useDeviceLanguage` (render del servidor en web) no tienen test automático: el entorno de Jest es iOS y no reproduce la hidratación. Se cubrirán con Playwright en la fase 2
 - **Archivos / commit:** `jest.config.js`, `src/**/*.test.ts(x)`, `src/shared/theme/contrast.ts`, `.github/workflows/ci.yml`, `tsconfig.json`, `package.json`, `CLAUDE.md`
 
