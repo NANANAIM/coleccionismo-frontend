@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   quality:
-    name: Tipos, lint, formato y tests
+    name: Auditoría, tipos, lint, formato, tests con cobertura y contrato
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -32,10 +32,18 @@ jobs:
           cache: npm
 
       - run: npm ci
+      # Falla con avisos altos o críticos. Los moderados aceptados están
+      # explicados en BITACORA.md.
+      - run: npm audit --audit-level=high
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run format:check
-      - run: npm test -- --ci
+      # Tests con umbrales de cobertura (domain 90 %, application 80 %;
+      # jest.config.js). Si no se cumplen, el CI falla.
+      - run: npm run test:cov -- --ci
+      # El cliente de src/api/generated debe coincidir con openapi.json. Si
+      # falla: npm run api:build (o api:generate) y subir el resultado.
+      - run: npm run api:check
 
   secrets:
     name: Secretos (gitleaks)

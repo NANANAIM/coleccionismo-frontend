@@ -64,11 +64,18 @@
     "api:build": "openapi-ts",
     "api:generate": "npm run api:sync && npm run api:build",
     "test": "jest",
-    "test:watch": "jest --watch"
+    "test:watch": "jest --watch",
+    "test:cov": "jest --coverage",
+    "api:check": "node scripts/api-check.mjs"
   },
   "private": true,
   "description": "App de Vitivo (Expo)",
   "engines": {
     "node": ">=26"
+  },
+  "overrides": {
+    "@hey-api/json-schema-ref-parser": {
+      "js-yaml": "4.3.2"
+    }
   }
 }
