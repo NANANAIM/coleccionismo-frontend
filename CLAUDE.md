@@ -73,10 +73,15 @@ Expo SDK 58 (React Native 0.88, React 19.3, TypeScript 6.0). Node 26 (`.nvmrc`).
 | `npm run typecheck` | Tipos con `tsc --noEmit` |
 | `npm run lint` / `npm run lint:fix` | ESLint (base de Expo + `typescript-eslint` estricto con tipos) |
 | `npm run format` / `npm run format:check` | Prettier (los `.md` quedan fuera) |
+| `npm test` / `npm run test:watch` | Jest con `jest-expo` y React Native Testing Library |
 | `npx expo-doctor` | Revisa dependencias y configuración de Expo |
 | `npm run api:generate` | Copia `../coleccionismo-backend/openapi.json` a `openapi.json` y regenera el cliente en `src/api/generated/` (`api:sync` y `api:build` por separado) |
 
-Pendientes de la fase 0: tests y build de desarrollo.
+Pendiente de la fase 0: build de desarrollo (EAS).
+
+Los tests van junto al código (`archivo.test.ts`), salvo los de las rutas: un archivo dentro de `src/app/` sería una ruta de Expo Router, así que van en `src/__tests__/app/`. React Native Testing Library 14 tiene `render` y `act` asíncronos: siempre con `await`.
+
+CI (`.github/workflows/ci.yml`): tipos, lint, Prettier y tests en cada pull request y push a `desarrollo`, y gitleaks sobre todo el historial.
 
 La documentación de Expo cambia en cada SDK: consultar la versión fijada (`https://docs.expo.dev/versions/v58.0.0/`) y no `latest`.
 
