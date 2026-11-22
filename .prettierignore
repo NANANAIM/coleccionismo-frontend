@@ -5,3 +5,5 @@ web-build/
 coverage/
 package-lock.json
 *.md
+# Copia exacta del contrato del backend (npm run api:sync)
+openapi.json

@@ -18,6 +18,15 @@ Tipos: `bug`, `entorno`, `librería`, `decisión`, `dependencia`, `solución tem
 
 ## Entradas
 
+### 2026-11-22 · [dependencia] Cliente tipado generado con `@hey-api/openapi-ts`
+- **Tarea:** Fase 0 · Generación del cliente tipado desde el OpenAPI del backend (`npm run api:generate`)
+- **Dependencia nueva y motivo:** `@hey-api/openapi-ts` 0.99.0, de desarrollo. Genera los tipos, un SDK con una función por endpoint y un cliente `fetch` sin dependencias en tiempo de ejecución (el cliente queda dentro de lo generado). Es pre-1.0, pero 0.99.0 es versión estable publicada, no candidata
+- **Decisión:** se descartó `openapi-typescript` 7.13.0 con `openapi-fetch`, que era la opción más pequeña: pide `typescript ^5.x` y el proyecto usa TypeScript 6.0.3. `@hey-api/openapi-ts` admite `>=6.0.0`
+- **Solución:** `openapi.json` se copia a la raíz de este repo y va a git, porque el CI de la app no tiene el backend. `npm run api:sync` (`scripts/api-sync.mjs`) copia `../coleccionismo-backend/openapi.json` y falla con un mensaje claro si no lo encuentra; `npm run api:build` genera desde la copia; `npm run api:generate` hace las dos cosas. La salida va a `src/api/generated/`, formateada con Prettier (`postProcess`), y se excluye de ESLint. `openapi.json` se excluye de Prettier para que quede idéntico al del backend. La URL de la API se configura en `src/api/client-config.ts` (`runtimeConfigPath`) con `EXPO_PUBLIC_API_URL`; ese archivo solo importa el tipo `CreateClientConfig` generado, ningún tipo de la API se escribe a mano
+- **Comprobación:** con el contrato actual sale `healthControllerCheck()` y `HealthResponseDto` con `status: 'ok' | 'error'` y `database: 'up' | 'down'`, igual que el backend. Generar dos veces seguidas no deja diferencias en git (es determinista). Al agregar a mano `"degraded"` al enum de `status` en `openapi.json`, `types.gen.ts` cambió a `'ok' | 'error' | 'degraded'`; restaurado el contrato, volvió a quedar igual. Tipos, lint y Prettier sin errores. Todavía no se llamó a la API desde la app: eso es la prueba de punta a punta `[general]` de la fase 0
+- **Pendiente:** si `EXPO_PUBLIC_API_URL` no está definida, el cliente queda sin URL base. Revisarlo al configurar los entornos (EAS y Railway)
+- **Archivos / commit:** `openapi-ts.config.ts`, `scripts/api-sync.mjs`, `openapi.json`, `src/api/`, `package.json`, `eslint.config.js`, `.prettierignore`, `CLAUDE.md`
+
 ### 2026-11-22 · [bug] El tema oscuro en web no se aplicaba completo tras la hidratación
 - **Tarea:** Fase 0 · TanStack Query, Zustand e i18n (detectado al probar en Chrome; el código es de la tarea de NativeWind y tokens)
 - **Problema:** con el navegador en modo oscuro, la consola mostraba «A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up»: el contenedor raíz se quedaba con las variables de la paleta clara y la cabecera con la oscura

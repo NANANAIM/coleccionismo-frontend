@@ -16,6 +16,8 @@ module.exports = defineConfig([
       'web-build/',
       'coverage/',
       'expo-env.d.ts',
+      // Cliente generado desde openapi.json (npm run api:generate).
+      'src/api/generated/',
     ],
   },
   expoConfig,

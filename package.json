@@ -34,6 +34,7 @@
     "zustand": "5.1.0"
   },
   "devDependencies": {
+    "@hey-api/openapi-ts": "0.99.0",
     "@types/react": "19.3.0",
     "eslint": "9.39.5",
     "eslint-config-expo": "58.0.4",
@@ -52,7 +53,10 @@
     "lint:fix": "eslint . --fix",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "api:sync": "node scripts/api-sync.mjs",
+    "api:build": "openapi-ts",
+    "api:generate": "npm run api:sync && npm run api:build"
   },
   "private": true,
   "description": "App de Vitivo (Expo)",

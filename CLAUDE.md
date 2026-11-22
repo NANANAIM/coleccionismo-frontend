@@ -74,8 +74,9 @@ Expo SDK 58 (React Native 0.88, React 19.3, TypeScript 6.0). Node 26 (`.nvmrc`).
 | `npm run lint` / `npm run lint:fix` | ESLint (base de Expo + `typescript-eslint` estricto con tipos) |
 | `npm run format` / `npm run format:check` | Prettier (los `.md` quedan fuera) |
 | `npx expo-doctor` | Revisa dependencias y configuración de Expo |
+| `npm run api:generate` | Copia `../coleccionismo-backend/openapi.json` a `openapi.json` y regenera el cliente en `src/api/generated/` (`api:sync` y `api:build` por separado) |
 
-Pendientes de la fase 0: tests, generar cliente de la API y build de desarrollo.
+Pendientes de la fase 0: tests y build de desarrollo.
 
 La documentación de Expo cambia en cada SDK: consultar la versión fijada (`https://docs.expo.dev/versions/v58.0.0/`) y no `latest`.
 
