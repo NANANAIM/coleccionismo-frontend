@@ -32,6 +32,10 @@ En la versión 1.1 se añade Círculos dentro de Explorar y un acceso a intercam
 
 Definir en `src/shared/theme/` y usar siempre desde ahí; ningún color ni tamaño suelto en los componentes.
 
+**Implementación (fase 0):** los valores están en `src/shared/theme/tokens.ts`, TypeScript puro. Tailwind (NativeWind) construye su tema desde ahí y **reemplaza** sus escalas por las nuestras: `p-5`, `text-2xl` o `bg-red-500` no existen, solo las clases de los tokens (`p-4`, `text-body`, `bg-brand`, `min-h-touch`, `rounded-card`). Los colores son variables CSS (`--color-brand`) que `ThemeProvider` pone según el esquema claro u oscuro del sistema, así que una misma clase sirve en los dos temas y no hacen falta variantes `dark:`. Para usar un color fuera de Tailwind (navegación, barra de estado) se usa `rgb(palettes[esquema].brand)`.
+
+**Paleta provisional** hasta que se decida la definitiva: marca índigo, acento ámbar, neutros grises, tengo verde, me falta gris y repetida violeta. La tipografía usa la del sistema. Cambiarlas es tocar solo `tokens.ts`.
+
 - **Color:** por definir. Requisitos: un color de marca, un color de acento para celebraciones, grises neutros, y colores de estado (tengo, me falta, repetida) que se distingan también por icono. Tema claro y oscuro.
 - **Tipografía:** por definir. Una familia para títulos y otra para texto; respetar el tamaño de letra del sistema.
 - **Espaciado:** escala de 4 puntos (4, 8, 12, 16, 24, 32).

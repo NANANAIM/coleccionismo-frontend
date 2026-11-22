@@ -41,6 +41,64 @@ module.exports = defineConfig([
       ],
     },
   },
+  // Capas de la arquitectura limpia (../docs/adr/ADR-001-arquitectura-general.md).
+  // domain: TypeScript puro, sin paquetes (React, React Native, Expo) ni otras capas.
+  // application: domain y paquetes de estado (TanStack Query, Zustand), nunca
+  // infrastructure ni ui.
+  {
+    files: ['src/features/*/domain/**/*.{ts,tsx}'],
+    ignores: ['**/*.test.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex: String.raw`^(?!\.)`,
+              message:
+                'domain no puede importar paquetes externos (React, React Native, Expo...).',
+            },
+            {
+              group: [
+                '**/application',
+                '**/infrastructure',
+                '**/ui',
+                '**/application/**',
+                '**/infrastructure/**',
+                '**/ui/**',
+              ],
+              message: 'domain no puede depender de otras capas.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ['src/features/*/application/**/*.{ts,tsx}'],
+    ignores: ['**/*.test.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: [
+                '**/infrastructure',
+                '**/ui',
+                '**/infrastructure/**',
+                '**/ui/**',
+                'react-native',
+                'expo-*',
+              ],
+              message:
+                'application no puede depender de infrastructure, de ui ni de React Native.',
+            },
+          ],
+        },
+      ],
+    },
+  },
   {
     // Archivos de configuración: se ejecutan en Node, no en la app.
     files: ['*.config.js'],

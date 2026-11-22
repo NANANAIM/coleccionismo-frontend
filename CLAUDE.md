@@ -6,7 +6,7 @@ App de Vitivo para iOS, Android y web, con un solo código. Lee también `../CLA
 
 - Expo (React Native) con Expo Router, TypeScript estricto.
 - Datos del servidor: TanStack Query. Estado local: Zustand.
-- Estilos: NativeWind con los tokens de `docs/DISENO.md`.
+- Estilos: NativeWind 4 (Tailwind 3) con los tokens de `docs/DISENO.md`, definidos en `src/shared/theme/tokens.ts`. Solo existen las clases de los tokens; los colores cambian solos entre claro y oscuro (ver «Implementación» en `docs/DISENO.md`).
 - Animación y juego: Reanimated, Skia, Expo Haptics y audio de Expo.
 - Cámara: Expo Camera (códigos de barras) y OCR en el dispositivo para el número de las barajitas.
 - Imágenes: Expo Image y compresión en el dispositivo antes de subir.
