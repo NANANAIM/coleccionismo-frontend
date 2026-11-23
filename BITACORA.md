@@ -18,6 +18,12 @@ Tipos: `bug`, `entorno`, `librería`, `decisión`, `dependencia`, `solución tem
 
 ## Entradas
 
+### 2026-11-22 · [decisión] Prueba manual del usuario en web
+- **Tarea:** Fase 0 · cierre de las tareas `[front]` antes de pasar a `main`
+- **Comprobación:** el usuario abrió la app con `npm run web` en Chrome (commit `61dfc9b`) y confirmó que se ve bien
+- **Problema:** F12 no abría las herramientas de desarrollo en su equipo (en portátiles suele hacer falta Fn + F12). Alternativas: Ctrl + Shift + I, o clic derecho → Inspeccionar
+- **Pendiente:** la prueba en un teléfono Android y en iOS sigue en los recordatorios de `../PLAN.md`
+
 ### 2026-11-22 · [decisión] Tests para lo que quedaba sin cubrir de las tareas 2 a 4
 - **Tarea:** Fase 0 · pedido del usuario antes de pasar a `main`: cubrir con tests lo que solo se comprobaba con tipos, lint, compilación o a mano
 - **Solución:** 23 tests nuevos (de 27 a 50) en 7 archivos: `tailwind-theme.test.ts` (cada color lee su variable, no quedan colores de Tailwind, escalas en px desde los tokens, `min-h-touch` de 44), `theme-vars.test.ts`, `use-app-color-scheme.test.tsx` (en el dispositivo usa el esquema del sistema y, con `renderToString` de `react-dom/server`, en el render del servidor usa el claro aunque el sistema esté en oscuro: es el arreglo de hidratación), `theme-provider.test.tsx` (la navegación recibe la paleta clara u oscura), `query-client.test.ts` (30 s de `staleTime`, 2 reintentos, mutaciones sin reintento), `query-provider.test.tsx` (avisa a TanStack Query al pasar a primer o segundo plano y deja de escuchar al desmontarse), `client-config.test.ts` (el cliente generado usa `EXPO_PUBLIC_API_URL` como URL base) e `i18n.test.ts` (en el teléfono arranca con el idioma del dispositivo; en web arranca en español y después aplica el del dispositivo; la elección de la persona manda)
