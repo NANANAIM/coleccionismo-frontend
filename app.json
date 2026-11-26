@@ -8,9 +8,11 @@
     "scheme": "vitivo",
     "userInterfaceStyle": "automatic",
     "ios": {
+      "bundleIdentifier": "dev.vitivo.app",
       "icon": "./assets/expo.icon"
     },
     "android": {
+      "package": "dev.vitivo.app",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -37,6 +39,12 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "2ac98c84-6f33-410d-939a-dd2fc229fa60"
+      }
+    },
+    "owner": "nananaim"
   }
 }
