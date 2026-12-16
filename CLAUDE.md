@@ -39,7 +39,7 @@ src/
 
 ## Reglas
 
-- **Nunca escribir a mano los tipos de la API:** regenerarlos con el comando de generación cuando el backend cambie un contrato.
+- **Nunca escribir a mano los tipos de la API:** regenerarlos con el comando de generación cuando el backend cambie un contrato. Única excepción: las rutas de autenticación `/auth/*` son de Better Auth y quedan fuera de `openapi.json`; se usan con el cliente de Better Auth para Expo, que trae sus propios tipos. Perfil y borrado de cuenta (`/me`, `/profiles/:alias`) sí van por el cliente generado. Los errores de los endpoints propios traen `{ code }`, que se traduce con i18n.
 - **Las pantallas no contienen reglas de negocio.** El cálculo de progreso y las validaciones viven en `domain`, con tests.
 - **Toda pantalla tiene cuatro estados:** cargando, vacío (con una sugerencia de acción), error (con reintento) y con datos.
 - **Accesibilidad en cada pantalla:** etiqueta y rol para lector de pantalla, objetivos táctiles de 44 puntos o más, contraste 4,5:1, y nada que dependa solo del color. Ver `../docs/ESTANDARES.md`.
