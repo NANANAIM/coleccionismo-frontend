@@ -1,0 +1,4 @@
+#!/bin/sh
+# Bloquea commits con datos sensibles: correo personal, .env, certificados o claves.
+# Se activa con npm run hooks:install. Detalle en scripts/check-commit.mjs.
+exec node scripts/check-commit.mjs

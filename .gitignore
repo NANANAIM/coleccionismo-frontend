@@ -26,6 +26,17 @@ coverage/
 *.key
 *.pem
 *.mobileprovision
+*.pfx
+*.keystore
+id_rsa*
+id_ed25519*
+
+# Credenciales de Google y de cuentas de servicio (también lo bloquea
+# .githooks/pre-commit)
+google-services.json
+GoogleService-Info.plist
+service-account*.json
+credentials.json
 
 # Variables de entorno
 .env
