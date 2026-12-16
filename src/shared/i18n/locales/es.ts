@@ -9,4 +9,10 @@ export const es = {
     title: 'Inicio',
     tagline: 'Tu colección, como un álbum que se llena.',
   },
+  health: {
+    checking: 'Comprobando la conexión con el servidor',
+    ok: 'Servidor y base de datos funcionando',
+    databaseDown: 'El servidor responde, pero la base de datos no',
+    unreachable: 'No se pudo conectar con el servidor',
+  },
 };

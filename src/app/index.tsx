@@ -1,5 +1,6 @@
 import { Text, View } from 'react-native';
 
+import { ApiStatus } from '@/features/health/ui/api-status';
 import { useTranslation } from '@/shared/i18n';
 
 // Pantalla provisional hasta las pantallas de la fase 1.
@@ -16,6 +17,7 @@ export default function HomeScreen() {
       <Text className="text-center text-body text-text-muted">
         {t('home.tagline')}
       </Text>
+      <ApiStatus />
     </View>
   );
 }
