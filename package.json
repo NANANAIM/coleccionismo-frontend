@@ -68,6 +68,8 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
+    "test:scripts": "node --test \"scripts/**/*.test.mjs\"",
+    "hooks:install": "git config core.hooksPath .githooks",
     "api:check": "node scripts/api-check.mjs",
     "build:dev:android": "npx eas-cli@27.11.0 build --profile development --platform android"
   },

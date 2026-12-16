@@ -41,6 +41,8 @@ jobs:
       # Tests con umbrales de cobertura (domain 90 %, application 80 %;
       # jest.config.js). Si no se cumplen, el CI falla.
       - run: npm run test:cov -- --ci
+      # Tests del hook que protege main en local (scripts/check-main-push.mjs).
+      - run: npm run test:scripts
       # El cliente de src/api/generated debe coincidir con openapi.json. Si
       # falla: npm run api:build (o api:generate) y subir el resultado.
       - run: npm run api:check

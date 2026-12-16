@@ -23,7 +23,8 @@ module.exports = {
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/src/$1',
   },
-  testPathIgnorePatterns: ['/node_modules/', '/.expo/'],
+  // scripts/ usa node:test (npm run test:scripts), no Jest.
+  testPathIgnorePatterns: ['/node_modules/', '/.expo/', '/scripts/'],
   // Todo el código cuenta, tenga o no tests: un archivo sin tests baja la cobertura.
   collectCoverageFrom: [
     'src/**/*.{ts,tsx}',

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Protección local de main: exige el CI en verde en GitHub antes de subir a main.
+# Se activa con npm run hooks:install. Detalle en scripts/check-main-push.mjs.
+exec node scripts/check-main-push.mjs
