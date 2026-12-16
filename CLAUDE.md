@@ -78,8 +78,9 @@ Expo SDK 58 (React Native 0.88, React 19.3, TypeScript 6.0). Node 26 (`.nvmrc`).
 | `npm run api:check` | Regenera el cliente y falla si no coincide con `openapi.json` (lo usa el CI) |
 | `npx expo-doctor` | Revisa dependencias y configuración de Expo |
 | `npm run api:generate` | Copia `../coleccionismo-backend/openapi.json` a `openapi.json` y regenera el cliente en `src/api/generated/` (`api:sync` y `api:build` por separado) |
+| `npm run build:dev:android` | Build de desarrollo de Android en la nube de EAS (APK interno). Después, `npm start` y abrir la app instalada en el teléfono, en la misma red Wi-Fi que la PC |
 
-Pendiente de la fase 0: build de desarrollo (EAS).
+EAS: proyecto `@nananaim/vitivo`, identificador provisional `dev.vitivo.app`, perfiles en `eas.json`. `eas-cli` no va en el proyecto (lo pide `expo-doctor`): se usa `npx eas-cli@27.11.0`. Desde Claude Code, iniciar sesión con `npx eas-cli@27.11.0 login --device --non-interactive`, porque el inicio de sesión interactivo no funciona ahí. `npx expo install` ignora `save-exact`: cambiar a mano los `~` por la versión exacta.
 
 Los tests van junto al código (`archivo.test.ts`), salvo los de las rutas: un archivo dentro de `src/app/` sería una ruta de Expo Router, así que van en `src/__tests__/app/`. React Native Testing Library 14 tiene `render` y `act` asíncronos: siempre con `await`.
 

@@ -18,6 +18,18 @@ Tipos: `bug`, `entorno`, `librería`, `decisión`, `dependencia`, `solución tem
 
 ## Entradas
 
+### 2026-11-26 · [dependencia] EAS y build de desarrollo para Android
+- **Tarea:** Fase 0 · EAS configurado: build de desarrollo instalable en un Android real
+- **Dependencia nueva y motivo:** `expo-dev-client` 58.0.22. Sirve para armar el build de desarrollo, que abre el menú de desarrollo y carga el JavaScript desde Metro en la PC; Expo Go no alcanza cuando haya módulos nativos propios. `eas-cli` no va en el proyecto: `expo-doctor` lo marca como error («EAS CLI should not be installed in your project»). Se usa con la versión fijada, `npx eas-cli@27.11.0`, también en el script `build:dev:android`
+- **Solución:** `eas.json` con tres perfiles. `development`: cliente de desarrollo, APK, distribución interna. `preview`: APK interno. `production`: con `autoIncrement`. `appVersionSource` es `remote`, así que EAS lleva el `versionCode`. Identificador provisional `dev.vitivo.app` para Android y para iOS, elegido por el usuario porque el nombre aún no está confirmado; antes de publicar en Google Play hay que fijar el definitivo, que después ya no se puede cambiar. Proyecto `@nananaim/vitivo` en la cuenta personal del usuario (`projectId` en `app.json`). EAS creó la keystore de Android y la guarda en sus servidores
+- **Decisión:** el build se hace en la nube de EAS (plan gratuito), porque este equipo no tiene el SDK de Android y `eas build --local` no funciona en Windows
+- **Problema:** `expo-doctor` pedía los parches del SDK 58 publicados después de la última sesión: `expo` 58.1.0 y otros seis paquetes. Se aplicaron con `npx expo install --fix` antes del build, porque el build fija las versiones nativas. `npx expo install` ignora `save-exact` del `.npmrc` y escribe `~`; se cambiaron a mano por versiones exactas
+- **Problema:** `eas login` no funciona desde el `!` de Claude Code, porque no deja escribir («account:login command failed»). Se usó `eas login --device --non-interactive`: el usuario aprueba en el navegador y da un número que se pasa con `--resume … --match N`. El primer código venció (`expired_token`) porque el usuario lo abrió pero no lo aprobó a tiempo
+- **Problema:** `eas init` reescribió `app.json` con valores resueltos: agregó el plugin `expo-image` y `extra.router.asyncRoutes`. Se quitaron y se dejaron solo `projectId` y `owner`. `asyncRoutes` ya sale igual al resolver la configuración, y el plugin de `expo-image` sin opciones no cambia nada en Android
+- **Entorno:** `EXPO_PUBLIC_API_URL` no se configuró en EAS. El build de desarrollo carga el JavaScript desde Metro, así que la variable sale del `.env` local. En un teléfono, `localhost` apunta al propio teléfono: hay que usar la IP de la PC en la red local (anotado en `.env.example`). En EAS («No environment variables … for the "development" environment») se configura cuando exista el entorno de Railway
+- **Comprobación:** tipos, lint y Prettier sin errores; 50 de 50 tests, con 93,6 % de cobertura; `expo-doctor` 20 de 20; `api:check` pasa; `npm audit --audit-level=high` sin avisos altos (siguen los 22 moderados); `expo export` para Android compila
+- **Archivos / commit:** `eas.json`, `app.json`, `package.json`, `package-lock.json`, `.env.example` (`e863226`)
+
 ### 2026-11-22 · [decisión] Prueba manual del usuario en web
 - **Tarea:** Fase 0 · cierre de las tareas `[front]` antes de pasar a `main`
 - **Comprobación:** el usuario abrió la app con `npm run web` en Chrome (commit `61dfc9b`) y confirmó que se ve bien
