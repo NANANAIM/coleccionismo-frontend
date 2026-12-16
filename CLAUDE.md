@@ -76,6 +76,8 @@ Expo SDK 58 (React Native 0.88, React 19.3, TypeScript 6.0). Node 26 (`.nvmrc`).
 | `npm test` / `npm run test:watch` | Jest con `jest-expo` y React Native Testing Library |
 | `npm run test:cov` | Tests con cobertura y umbrales por capa (`domain` 90 %, `application` 80 %, por archivo) |
 | `npm run api:check` | Regenera el cliente y falla si no coincide con `openapi.json` (lo usa el CI) |
+| `npm run test:scripts` | Tests de los scripts de Node de `scripts/` con `node:test` (hoy, el hook que protege `main`) |
+| `npm run hooks:install` | Activa los hooks de `.githooks/` en este clon (`core.hooksPath`). Hacerlo una vez en cada clon nuevo |
 | `npx expo-doctor` | Revisa dependencias y configuración de Expo |
 | `npm run api:generate` | Copia `../coleccionismo-backend/openapi.json` a `openapi.json` y regenera el cliente en `src/api/generated/` (`api:sync` y `api:build` por separado) |
 | `npm run build:dev:android` | Build de desarrollo de Android en la nube de EAS (APK interno). Después, `npm start` y abrir la app instalada en el teléfono, en la misma red Wi-Fi que la PC |
@@ -84,7 +86,9 @@ EAS: proyecto `@nananaim/vitivo`, identificador provisional `dev.vitivo.app`, pe
 
 Los tests van junto al código (`archivo.test.ts`), salvo los de las rutas: un archivo dentro de `src/app/` sería una ruta de Expo Router, así que van en `src/__tests__/app/`. React Native Testing Library 14 tiene `render` y `act` asíncronos: siempre con `await`.
 
-CI (`.github/workflows/ci.yml`), en cada pull request y push a `desarrollo`: `npm audit --audit-level=high`, tipos, lint, Prettier, tests con umbrales de cobertura, comprobación del cliente generado y gitleaks sobre todo el historial.
+CI (`.github/workflows/ci.yml`), en cada pull request y push a `desarrollo`: `npm audit --audit-level=high`, tipos, lint, Prettier, tests con umbrales de cobertura, tests de `scripts/`, comprobación del cliente generado y gitleaks sobre todo el historial.
+
+**Protección de `main` en local.** GitHub no protege ramas en repos privados con cuenta gratuita, así que `.githooks/pre-push` (activado con `npm run hooks:install`) ejecuta `scripts/check-main-push.mjs`: si un push actualiza `main`, consulta con `gh run list --commit` el workflow `ci.yml` de ese commit y bloquea el push si no tiene una ejecución en verde, o si no se puede consultar. Por eso el paso a `main` es un merge con avance rápido del mismo commit que ya pasó el CI en `desarrollo`. No se salta con `--no-verify` salvo emergencia anotada en la bitácora. Necesita `gh auth login` en la máquina.
 
 La documentación de Expo cambia en cada SDK: consultar la versión fijada (`https://docs.expo.dev/versions/v58.0.0/`) y no `latest`.
 
