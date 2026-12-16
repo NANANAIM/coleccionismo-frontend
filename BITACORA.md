@@ -18,6 +18,14 @@ Tipos: `bug`, `entorno`, `librería`, `decisión`, `dependencia`, `solución tem
 
 ## Entradas
 
+### 2026-12-16 · [decisión] Estado de la API en la portada (funcionalidad `health`)
+- **Tarea:** Fase 0 · [general] Prueba de punta a punta con `GET /health` (parte web)
+- **Solución:** primera funcionalidad con sus cuatro capas. `domain/api-status.ts` (`toApiStatus`: «ok» solo con servidor y base de datos arriba), `infrastructure/fetch-api-health.ts` (cliente generado; 200 y 503 traen informe, cualquier otra cosa lanza `ApiUnreachableError`), `application/use-api-status.ts` (TanStack Query; recibe la consulta por parámetro porque `application` no puede importar `infrastructure`) y `ui/api-status.tsx` (consultando, todo bien, base de datos caída y sin conexión con «Reintentar»; símbolo además del color; textos en español e inglés). 14 tests nuevos, 100 % de cobertura en las cuatro capas. El test de la portada ahora monta TanStack Query y simula la consulta, porque la portada muestra el estado (cambio de requisito)
+- **Librería:** el cliente generado (`@hey-api/openapi-ts`) tipa `response` como siempre presente, pero sin red devuelve `undefined` (comentario `TODO` en `client.gen.ts`). `fetchApiHealth` lo declara como `Response | undefined`
+- **Comprobación en web (Chrome):** con todo arriba, «Servidor y base de datos funcionando»; con PostgreSQL detenido, «El servidor responde, pero la base de datos no»; con la API apagada, «No se pudo conectar con el servidor» y el botón Reintentar. Al volver la API, la portada se recuperó sola al recuperar el foco la ventana (TanStack Query); el botón no se pulsó a mano, lo cubre el test del componente. La primera carga en desarrollo mostró varios segundos el HTML del servidor sin estilos mientras Metro armaba el paquete; al recargar, normal
+- **Archivos / commit:** `10e6ac2`. `.env` local creado desde `.env.example` (no va al repo)
+- **Pendiente:** probar en Android e iOS (tarea aparte en `../PLAN.md`). `npm audit --audit-level=high` falla por avisos nuevos críticos en `@hey-api/shared` y `cross-spawn` (vía `@hey-api/openapi-ts`; la corrección es una versión mayor) y `expo-doctor` pide parches del SDK 58 (`expo-router` 58.1, `@expo/ui` 58.1.2, `react-native-screens` 4.31). No los trajo este cambio; quedan como tarea en `../PLAN.md`
+
 ### 2026-11-26 · [dependencia] EAS y build de desarrollo para Android
 - **Tarea:** Fase 0 · EAS configurado: build de desarrollo instalable en un Android real
 - **Dependencia nueva y motivo:** `expo-dev-client` 58.0.22. Sirve para armar el build de desarrollo, que abre el menú de desarrollo y carga el JavaScript desde Metro en la PC; Expo Go no alcanza cuando haya módulos nativos propios. `eas-cli` no va en el proyecto: `expo-doctor` lo marca como error («EAS CLI should not be installed in your project»). Se usa con la versión fijada, `npx eas-cli@27.11.0`, también en el script `build:dev:android`
