@@ -58,3 +58,4 @@ npm-debug.*
 
 # Permiso temporal para cambiar tests (lo crea y lo borra el usuario)
 .claude/permitir-cambio-tests
+.claude/permitir-paso-a-main
